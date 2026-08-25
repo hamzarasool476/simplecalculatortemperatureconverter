@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Celsius to Fahrenheit Calculator</title>
+</head>
+<body>
+  <h2>Celsius to Fahrenheit Calculator</h2>
+
+  <input type="number" id="celsius" placeholder="Enter Celsius">
+  <button onclick="convert()">Convert</button>
+
+  <p id="result"></p>
+
+  <script>
+    function convert() {
+      const celsius = parseFloat(document.getElementById("celsius").value);
+
+      if (isNaN(celsius)) {
+        document.getElementById("result").textContent =
+          "Please enter a temperature.";
+        return;
+      }
+
+      const fahrenheit = (celsius * 9 / 5) + 32;
+
+      document.getElementById("result").textContent =
+        `${celsius}°C = ${fahrenheit.toFixed(2)}°F`;
+    }
+  </script>
+</body>
+</html>
